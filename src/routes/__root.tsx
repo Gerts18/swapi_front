@@ -1,5 +1,5 @@
-import { createRootRoute, Link, Outlet } from '@tanstack/react-router'
-import { TanStackRouterDevtools } from '@tanstack/react-router-devtools
+import { createRootRoute, Link, Outlet } from '@tanstack/react-router';
+import { TanStackRouterDevtools } from '@tanstack/react-router-devtools'
 
 const RootLayout = () => {
   return <>
@@ -7,8 +7,8 @@ const RootLayout = () => {
     <Link to='/'>
      Home
     </Link>
-    <Link to='/about'>
-     About
+    <Link to='/films'>
+     Films
     </Link>
   </div>
   <hr/>
