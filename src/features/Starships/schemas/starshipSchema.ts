@@ -2,12 +2,13 @@ import { z } from "zod";
 import type { Starship } from "../types/starshipTypes";
 
 export const starshipSchema = z.object({
-  name: z.string().min(3, "Name must be 3 characters or more"),
-  model: z.string().min(3, "Model must be 3 characters or more"),
+  name: z.string().min(3, "El nombre debe tener al menos 3 caracteres"),
+  model: z.string().min(3, "El modelo debe tener al menos 3 caracteres"),
   max_atmosphering_speed: z
     .string()
-    .min(2, "Max atmosphering speed  must be 2 characters or more"),
+    .min(2, "La velocidad atmosférica máxima debe tener al menos 2 caracteres"),
 });
+
 
 export type StarshipFormValues = z.infer<typeof starshipSchema>;
 

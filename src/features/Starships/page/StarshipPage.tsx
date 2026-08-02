@@ -27,8 +27,8 @@ const StarshipsPage = ({ filmId }: StarshipPageProps) => {
   if (!film) {
     return (
       <div className="p-6 rounded-xl border border-destructive/30 bg-destructive/10 text-destructive">
-        <p className="font-semibold">Film not found</p>
-        <p className="text-sm">Unable to locate details for film ID #{filmId}.</p>
+        <p className="font-semibold">Película no encontrada</p>
+        <p className="text-sm">No se pudieron encontrar los detalles del ID de película #{filmId}.</p>
       </div>
     );
   }
@@ -44,16 +44,16 @@ const StarshipsPage = ({ filmId }: StarshipPageProps) => {
             className="mb-2"
           >
             <ArrowLeft className="size-4 mr-1" />
-            Back to Films
+            Volver a Películas
           </Button>
           <div className="flex items-center gap-2">
             <div className="flex size-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
               <Rocket className="size-5" />
             </div>
-            <h1 className="text-2xl font-bold tracking-tight">{film.title} - Starships</h1>
+            <h1 className="text-2xl font-bold tracking-tight">{film.title} - Naves espaciales</h1>
           </div>
           <p className="text-sm text-muted-foreground mt-1">
-            Starships featured in Episode {film.episode_id}. Click &quot;Add to garage&quot; to edit a starship&apos;s details.
+            Naves espaciales presentes en el Episodio {film.episode_id}. Haz clic en &quot;Añadir al garaje&quot; para editar los detalles de una nave.
           </p>
         </div>
       </div>
@@ -64,4 +64,5 @@ const StarshipsPage = ({ filmId }: StarshipPageProps) => {
 };
 
 export default StarshipsPage;
+
 

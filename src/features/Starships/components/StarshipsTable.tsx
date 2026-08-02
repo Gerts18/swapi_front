@@ -25,17 +25,17 @@ export const StarshipsTable = ({ starships }: StarshipsTableProps) => {
       <Table>
         <TableHeader>
           <TableRow className="bg-muted/40">
-            <TableHead className="font-semibold">Name</TableHead>
-            <TableHead className="font-semibold">Model</TableHead>
-            <TableHead className="font-semibold">Max Atmosphering Speed</TableHead>
-            <TableHead className="text-right font-semibold">Actions</TableHead>
+            <TableHead className="font-semibold">Nombre</TableHead>
+            <TableHead className="font-semibold">Modelo</TableHead>
+            <TableHead className="font-semibold">Velocidad atmosférica máx.</TableHead>
+            <TableHead className="text-right font-semibold">Acciones</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {starships.length === 0 ? (
             <TableRow>
               <TableCell colSpan={4} className="h-24 text-center text-muted-foreground">
-                No starships found.
+                No se encontraron naves espaciales.
               </TableCell>
             </TableRow>
           ) : (
@@ -44,7 +44,7 @@ export const StarshipsTable = ({ starships }: StarshipsTableProps) => {
                 return (
                   <TableRow key={index}>
                     <TableCell colSpan={4} className="h-12 text-center text-muted-foreground animate-pulse">
-                      Loading starship...
+                      Cargando nave espacial...
                     </TableCell>
                   </TableRow>
                 );
@@ -54,7 +54,7 @@ export const StarshipsTable = ({ starships }: StarshipsTableProps) => {
                 return (
                   <TableRow key={index}>
                     <TableCell colSpan={4} className="h-12 text-center text-destructive">
-                      Error loading starship.
+                      Error al cargar la nave espacial.
                     </TableCell>
                   </TableRow>
                 );
@@ -87,7 +87,7 @@ export const StarshipsTable = ({ starships }: StarshipsTableProps) => {
                       }
                     >
                       <Wrench className="size-3.5 mr-1" />
-                      Add to garage
+                      Añadir al garaje
                     </Button>
                   </TableCell>
                 </TableRow>
@@ -99,3 +99,4 @@ export const StarshipsTable = ({ starships }: StarshipsTableProps) => {
     </div>
   );
 };
+

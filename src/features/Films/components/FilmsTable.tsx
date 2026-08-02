@@ -21,25 +21,25 @@ export const FilmsTable = ({ films }: FilmsTableProps) => {
       <Table>
         <TableHeader>
           <TableRow className="bg-muted/40">
-            <TableHead className="w-[100px]">Episode</TableHead>
-            <TableHead className="font-semibold">Title</TableHead>
+            <TableHead className="w-[110px]">Episodio</TableHead>
+            <TableHead className="font-semibold">Título</TableHead>
             <TableHead className="font-semibold">Director</TableHead>
-            <TableHead className="font-semibold">Release Date</TableHead>
-            <TableHead className="text-right font-semibold">Actions</TableHead>
+            <TableHead className="font-semibold">Fecha de estreno</TableHead>
+            <TableHead className="text-right font-semibold">Acciones</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {films.length === 0 ? (
             <TableRow>
               <TableCell colSpan={5} className="h-24 text-center text-muted-foreground">
-                No films found.
+                No se encontraron películas.
               </TableCell>
             </TableRow>
           ) : (
             films.map((film) => (
               <TableRow key={film.episode_id} className="hover:bg-muted/30 transition-colors">
                 <TableCell className="font-mono font-medium text-muted-foreground">
-                  Episode {film.episode_id}
+                  Episodio {film.episode_id}
                 </TableCell>
                 <TableCell className="font-medium text-foreground">
                   <div className="flex items-center gap-2">
@@ -61,7 +61,7 @@ export const FilmsTable = ({ films }: FilmsTableProps) => {
                     }
                   >
                     <Rocket className="size-3.5 mr-1" />
-                    Starships
+                    Naves espaciales
                   </Button>
                 </TableCell>
               </TableRow>
@@ -72,3 +72,4 @@ export const FilmsTable = ({ films }: FilmsTableProps) => {
     </div>
   );
 };
+

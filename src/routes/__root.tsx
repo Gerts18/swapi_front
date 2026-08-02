@@ -31,10 +31,10 @@ const RootLayout = () => {
             </div>
             <div className="flex flex-col gap-0.5">
               <span className="font-semibold text-sidebar-foreground leading-none">
-                SWAPI Explorer
+                Explorador SWAPI
               </span>
               <span className="text-xs text-muted-foreground">
-                Star Wars Universe
+                Universo Star Wars
               </span>
             </div>
           </div>
@@ -42,17 +42,17 @@ const RootLayout = () => {
 
         <SidebarContent>
           <SidebarGroup>
-            <SidebarGroupLabel>Navigation</SidebarGroupLabel>
+            <SidebarGroupLabel>Navegación</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
                 <SidebarMenuItem>
                   <SidebarMenuButton
                     render={<Link to="/" />}
                     isActive={location.pathname === '/'}
-                    tooltip="Home"
+                    tooltip="Inicio"
                   >
                     <Home />
-                    <span>Home</span>
+                    <span>Inicio</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
 
@@ -60,10 +60,10 @@ const RootLayout = () => {
                   <SidebarMenuButton
                     render={<Link to="/films" />}
                     isActive={location.pathname.startsWith('/films')}
-                    tooltip="Films"
+                    tooltip="Películas"
                   >
                     <Film />
-                    <span>Films</span>
+                    <span>Películas</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               </SidebarMenu>
@@ -73,7 +73,7 @@ const RootLayout = () => {
 
         <SidebarFooter className="border-t border-sidebar-border/50 p-4">
           <div className="text-xs text-muted-foreground text-center">
-            Powered by SWAPI &amp; shadcn/ui
+            Desarrollado con SWAPI &amp; shadcn/ui
           </div>
         </SidebarFooter>
       </Sidebar>
@@ -83,8 +83,8 @@ const RootLayout = () => {
           <SidebarTrigger />
           <Separator orientation="vertical" className="mr-2 h-4" />
           <div className="text-sm font-medium text-muted-foreground">
-            {location.pathname === '/' && 'Home Overview'}
-            {location.pathname.startsWith('/films') && 'Star Wars Films'}
+            {location.pathname === '/' && 'Vista general'}
+            {location.pathname.startsWith('/films') && 'Películas de Star Wars'}
             {!['/', '/films'].some((p) => location.pathname.startsWith(p)) && 'SWAPI'}
           </div>
         </header>
@@ -99,4 +99,5 @@ const RootLayout = () => {
 };
 
 export const Route = createRootRoute({ component: RootLayout });
+
 

@@ -16,9 +16,9 @@ interface StarshipEditFormProps {
 }
 
 const formFields: Array<{ name: keyof StarshipFormValues; label: string; placeholder: string }> = [
-  { name: "name", label: "Starship Name", placeholder: "e.g. Millennium Falcon" },
-  { name: "model", label: "Model", placeholder: "e.g. YT-1300 light freighter" },
-  { name: "max_atmosphering_speed", label: "Max Atmosphering Speed", placeholder: "e.g. 1050" },
+  { name: "name", label: "Nombre de la nave", placeholder: "ej. Halcón Milenario" },
+  { name: "model", label: "Modelo", placeholder: "ej. Carguero ligero YT-1300" },
+  { name: "max_atmosphering_speed", label: "Velocidad atmosférica máxima", placeholder: "ej. 1050" },
 ];
 
 const StarshipEditForm = ({ starship }: StarshipEditFormProps) => {
@@ -45,7 +45,7 @@ const StarshipEditForm = ({ starship }: StarshipEditFormProps) => {
       const validation = starshipSchema.safeParse(value);
       if (validation.success) {
         console.log("Sending starship data to backend:", validation.data);
-        alert(`Starship "${validation.data.name}" updated successfully!`);
+        alert(`¡Nave "${validation.data.name}" actualizada con éxito!`);
         handleBack();
       }
     },
@@ -58,9 +58,9 @@ const StarshipEditForm = ({ starship }: StarshipEditFormProps) => {
           <Rocket className="size-5" />
         </div>
         <div>
-          <h2 className="text-lg font-semibold tracking-tight">Technical Specifications</h2>
+          <h2 className="text-lg font-semibold tracking-tight">Especificaciones Técnicas</h2>
           <p className="text-xs text-muted-foreground">
-            Modify values for {starship.name}.
+            Modifica los valores de {starship.name}.
           </p>
         </div>
       </div>
@@ -118,14 +118,14 @@ const StarshipEditForm = ({ starship }: StarshipEditFormProps) => {
               onClick={handleBack}
             >
               <ArrowLeft className="size-4 mr-1" />
-              Cancel
+              Cancelar
             </Button>
 
             <form.Subscribe selector={(state) => [state.canSubmit, state.isSubmitting]}>
               {([canSubmit, isSubmitting]) => (
                 <Button type="submit" disabled={!canSubmit}>
                   <Save className="size-4 mr-1" />
-                  {isSubmitting ? "Saving..." : "Save Starship"}
+                  {isSubmitting ? "Guardando..." : "Guardar Nave"}
                 </Button>
               )}
             </form.Subscribe>
@@ -137,5 +137,6 @@ const StarshipEditForm = ({ starship }: StarshipEditFormProps) => {
 };
 
 export default StarshipEditForm;
+
 
 

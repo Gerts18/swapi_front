@@ -28,8 +28,8 @@ const FilmsPage = () => {
   if (isError) {
     return (
       <div className="p-6 rounded-xl border border-destructive/30 bg-destructive/10 text-destructive">
-        <p className="font-semibold">Error loading films</p>
-        <p className="text-sm">Unable to retrieve Star Wars films from SWAPI API.</p>
+        <p className="font-semibold">Error al cargar las películas</p>
+        <p className="text-sm">No se pudieron obtener las películas de Star Wars desde la API SWAPI.</p>
       </div>
     );
   }
@@ -41,10 +41,10 @@ const FilmsPage = () => {
           <div className="flex size-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
             <FilmIcon className="size-5" />
           </div>
-          <h1 className="text-2xl font-bold tracking-tight">Star Wars Films</h1>
+          <h1 className="text-2xl font-bold tracking-tight">Películas de Star Wars</h1>
         </div>
         <p className="text-sm text-muted-foreground">
-          Browse films from the Star Wars saga and inspect their featured starships.
+          Explora las películas de la saga Star Wars y consulta sus naves espaciales asociadas.
         </p>
       </div>
 
@@ -54,4 +54,5 @@ const FilmsPage = () => {
 };
 
 export default FilmsPage;
+
 
