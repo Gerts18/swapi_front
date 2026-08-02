@@ -1,6 +1,6 @@
 import { apiClient } from 'src/api/axiosClient'
 
-import type { FilmsResponse, Film } from '../types/filmTypes'
+import type { FilmsResponse } from '../types/filmTypes'
 
 const url = 'films'
 
