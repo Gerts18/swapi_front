@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { useStarships } from "../hooks/starshipHooks";
 import { useFilmById } from "src/features/Films/hooks/filmHooks";
 
@@ -27,7 +28,19 @@ const StarshipsPage = ({ filmId }: StarshipPageProps) => {
             if (starship.isLoading) return <li key={index}>Loading...</li>;
             if (starship.isError || !starship.data)
               return <li key={index}>Error loading starship</li>;
-            return <li key={starship.data.url}>{starship.data.name}</li>;
+            
+            const starshipId = starship.data.url.split("/").filter(Boolean).pop() ?? "";
+
+            return (
+              <li key={starship.data.url}>
+                <Link
+                  to="/starships/edit/$starshipId"
+                  params={{ starshipId }}
+                >
+                  {starship.data.name}
+                </Link>
+              </li>
+            );
           })}
         </ul>
       )}
