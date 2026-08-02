@@ -10,6 +10,7 @@ import type { Starship } from "../types/starshipTypes";
 import { FieldGroup, Field, FieldLabel, FieldError } from "src/components/ui/field";
 import { Input } from "src/components/ui/input";
 import { Button } from "src/components/ui/button";
+import { createStarship } from "../api/starshipApi";
 
 interface StarshipEditFormProps {
   starship: Starship;
@@ -45,7 +46,7 @@ const StarshipEditForm = ({ starship }: StarshipEditFormProps) => {
       const validation = starshipSchema.safeParse(value);
       if (validation.success) {
         console.log("Sending starship data to backend:", validation.data);
-        alert(`¡Nave "${validation.data.name}" actualizada con éxito!`);
+        await createStarship(validation.data);    
         handleBack();
       }
     },

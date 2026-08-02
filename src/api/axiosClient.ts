@@ -8,3 +8,10 @@ export const apiClient = axios.create({
     "Content-Type": "application/json",
   },
 });
+
+export const backendClient = axios.create({
+  baseURL: import.meta.env.VITE_BACKEND_URL,
+  headers: {
+    "Content-Type": "application/json",
+  },
+});

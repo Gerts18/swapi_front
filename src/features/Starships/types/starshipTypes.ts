@@ -20,3 +20,9 @@ export interface Starship{
 }
 
 export type StarshipsUrls = string[]
+
+export interface StarshipFormValues {
+    name: string
+    model: string
+    max_atmosphering_speed: string
+}

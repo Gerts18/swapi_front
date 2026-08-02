@@ -1,8 +1,8 @@
 import { useQueries, useQuery } from "@tanstack/react-query";
 
-import { fetchStarship, fetchStarshipById } from "../api/starshipApi";
+import { fetchStarship, fetchStarshipById, createStarship } from "../api/starshipApi";
 
-import type { StarshipsUrls } from "../types/starshipTypes";
+import type { StarshipsUrls, StarshipFormValues } from "../types/starshipTypes";
 
 export const useStarships = (urls: StarshipsUrls) => {
   return useQueries({
@@ -20,4 +20,11 @@ export const useStarshipById = (id: string) => {
     enabled: !!id,
   });
 };
+
+export const useCreateStarship = (starship: StarshipFormValues) => {
+  return useQuery({
+    queryKey: ["createStarship"],
+    queryFn: () => createStarship(starship),
+  });
+}
 
