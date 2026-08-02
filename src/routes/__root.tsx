@@ -1,6 +1,6 @@
 import { createRootRoute, Link, Outlet, useLocation } from '@tanstack/react-router';
 import { TanStackRouterDevtools } from '@tanstack/react-router-devtools';
-import { Home, Film, Sparkles } from 'lucide-react';
+import { Home, Film, Sparkles, Warehouse } from 'lucide-react';
 import {
   Sidebar,
   SidebarContent,
@@ -66,6 +66,17 @@ const RootLayout = () => {
                     <span>Películas</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
+
+                <SidebarMenuItem>
+                  <SidebarMenuButton
+                    render={<Link to="/garage" />}
+                    isActive={location.pathname.startsWith('/garage')}
+                    tooltip="Garaje"
+                  >
+                    <Warehouse />
+                    <span>Garaje</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
               </SidebarMenu>
             </SidebarGroupContent>
           </SidebarGroup>
@@ -85,7 +96,8 @@ const RootLayout = () => {
           <div className="text-sm font-medium text-muted-foreground">
             {location.pathname === '/' && 'Vista general'}
             {location.pathname.startsWith('/films') && 'Películas de Star Wars'}
-            {!['/', '/films'].some((p) => location.pathname.startsWith(p)) && 'SWAPI'}
+            {location.pathname.startsWith('/garage') && 'Garaje de Naves'}
+            {!['/', '/films', '/garage'].some((p) => location.pathname.startsWith(p)) && 'SWAPI'}
           </div>
         </header>
         <main className="flex-1 p-6">
