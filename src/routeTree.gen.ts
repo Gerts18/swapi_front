@@ -11,7 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as FilmsIndexRouteImport } from './routes/films/index'
-import { Route as FilmsFilmIdRouteImport } from './routes/films/$filmId'
+import { Route as StarshipsFilmIdRouteImport } from './routes/starships/$filmId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -23,39 +23,39 @@ const FilmsIndexRoute = FilmsIndexRouteImport.update({
   path: '/films/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FilmsFilmIdRoute = FilmsFilmIdRouteImport.update({
-  id: '/films/$filmId',
-  path: '/films/$filmId',
+const StarshipsFilmIdRoute = StarshipsFilmIdRouteImport.update({
+  id: '/starships/$filmId',
+  path: '/starships/$filmId',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/films/$filmId': typeof FilmsFilmIdRoute
+  '/starships/$filmId': typeof StarshipsFilmIdRoute
   '/films/': typeof FilmsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/films/$filmId': typeof FilmsFilmIdRoute
+  '/starships/$filmId': typeof StarshipsFilmIdRoute
   '/films': typeof FilmsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/films/$filmId': typeof FilmsFilmIdRoute
+  '/starships/$filmId': typeof StarshipsFilmIdRoute
   '/films/': typeof FilmsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/films/$filmId' | '/films/'
+  fullPaths: '/' | '/starships/$filmId' | '/films/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/films/$filmId' | '/films'
-  id: '__root__' | '/' | '/films/$filmId' | '/films/'
+  to: '/' | '/starships/$filmId' | '/films'
+  id: '__root__' | '/' | '/starships/$filmId' | '/films/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  FilmsFilmIdRoute: typeof FilmsFilmIdRoute
+  StarshipsFilmIdRoute: typeof StarshipsFilmIdRoute
   FilmsIndexRoute: typeof FilmsIndexRoute
 }
 
@@ -75,11 +75,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FilmsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/films/$filmId': {
-      id: '/films/$filmId'
-      path: '/films/$filmId'
-      fullPath: '/films/$filmId'
-      preLoaderRoute: typeof FilmsFilmIdRouteImport
+    '/starships/$filmId': {
+      id: '/starships/$filmId'
+      path: '/starships/$filmId'
+      fullPath: '/starships/$filmId'
+      preLoaderRoute: typeof StarshipsFilmIdRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -87,7 +87,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  FilmsFilmIdRoute: FilmsFilmIdRoute,
+  StarshipsFilmIdRoute: StarshipsFilmIdRoute,
   FilmsIndexRoute: FilmsIndexRoute,
 }
 export const routeTree = rootRouteImport

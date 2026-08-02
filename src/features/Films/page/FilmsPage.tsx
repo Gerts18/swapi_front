@@ -7,10 +7,6 @@ const FilmsPage = () => {
   const { data, isLoading, isError } = useFilms();
   const films: Film[] = data ? data : [];
   
-  films.forEach((film, index) => {
-    film.id = index + 1
-  })
-
   if (isLoading) {
     return <div>Loading films...</div>;
   }
@@ -24,11 +20,11 @@ const FilmsPage = () => {
       <ul>
         {films.map((film: Film) => (
           <Link
-            key={film.id}
-            to="/films/$filmId"
-            params={{ filmId: String(film.id) }}
+            key={film.episode_id}
+            to="/starships/$filmId"
+            params={{ filmId: String(film.episode_id) }}
           >
-            <li key={film.id}>{film.title}</li>
+            <li key={film.episode_id}>{film.title}</li>
           </Link>
         ))}
       </ul>
