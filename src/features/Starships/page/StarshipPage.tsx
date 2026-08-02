@@ -25,7 +25,7 @@ const StarshipsPage = ({ filmId }: StarshipPageProps) => {
         <ul>
           {starships.map((starship, index) => {
             if (starship.isLoading) return <li key={index}>Loading...</li>;
-            if (starship.isError)
+            if (starship.isError || !starship.data)
               return <li key={index}>Error loading starship</li>;
             return <li key={starship.data.url}>{starship.data.name}</li>;
           })}
