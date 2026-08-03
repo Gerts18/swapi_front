@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as FilmsIndexRouteImport } from './routes/films/index'
 import { Route as GarageIndexRouteImport } from './routes/garage/index'
 import { Route as StarshipsFilmIdRouteImport } from './routes/starships/$filmId'
+import { Route as GarageEditStarshipIdRouteImport } from './routes/garage/edit/$starshipId'
 import { Route as StarshipsEditStarshipIdRouteImport } from './routes/starships/edit/$starshipId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -35,6 +36,11 @@ const StarshipsFilmIdRoute = StarshipsFilmIdRouteImport.update({
   path: '/starships/$filmId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GarageEditStarshipIdRoute = GarageEditStarshipIdRouteImport.update({
+  id: '/garage/edit/$starshipId',
+  path: '/garage/edit/$starshipId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StarshipsEditStarshipIdRoute = StarshipsEditStarshipIdRouteImport.update({
   id: '/starships/edit/$starshipId',
   path: '/starships/edit/$starshipId',
@@ -46,6 +52,7 @@ export interface FileRoutesByFullPath {
   '/starships/$filmId': typeof StarshipsFilmIdRoute
   '/films/': typeof FilmsIndexRoute
   '/garage/': typeof GarageIndexRoute
+  '/garage/edit/$starshipId': typeof GarageEditStarshipIdRoute
   '/starships/edit/$starshipId': typeof StarshipsEditStarshipIdRoute
 }
 export interface FileRoutesByTo {
@@ -53,6 +60,7 @@ export interface FileRoutesByTo {
   '/starships/$filmId': typeof StarshipsFilmIdRoute
   '/films': typeof FilmsIndexRoute
   '/garage': typeof GarageIndexRoute
+  '/garage/edit/$starshipId': typeof GarageEditStarshipIdRoute
   '/starships/edit/$starshipId': typeof StarshipsEditStarshipIdRoute
 }
 export interface FileRoutesById {
@@ -61,6 +69,7 @@ export interface FileRoutesById {
   '/starships/$filmId': typeof StarshipsFilmIdRoute
   '/films/': typeof FilmsIndexRoute
   '/garage/': typeof GarageIndexRoute
+  '/garage/edit/$starshipId': typeof GarageEditStarshipIdRoute
   '/starships/edit/$starshipId': typeof StarshipsEditStarshipIdRoute
 }
 export interface FileRouteTypes {
@@ -70,6 +79,7 @@ export interface FileRouteTypes {
     | '/starships/$filmId'
     | '/films/'
     | '/garage/'
+    | '/garage/edit/$starshipId'
     | '/starships/edit/$starshipId'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -77,6 +87,7 @@ export interface FileRouteTypes {
     | '/starships/$filmId'
     | '/films'
     | '/garage'
+    | '/garage/edit/$starshipId'
     | '/starships/edit/$starshipId'
   id:
     | '__root__'
@@ -84,6 +95,7 @@ export interface FileRouteTypes {
     | '/starships/$filmId'
     | '/films/'
     | '/garage/'
+    | '/garage/edit/$starshipId'
     | '/starships/edit/$starshipId'
   fileRoutesById: FileRoutesById
 }
@@ -92,6 +104,7 @@ export interface RootRouteChildren {
   StarshipsFilmIdRoute: typeof StarshipsFilmIdRoute
   FilmsIndexRoute: typeof FilmsIndexRoute
   GarageIndexRoute: typeof GarageIndexRoute
+  GarageEditStarshipIdRoute: typeof GarageEditStarshipIdRoute
   StarshipsEditStarshipIdRoute: typeof StarshipsEditStarshipIdRoute
 }
 
@@ -125,6 +138,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StarshipsFilmIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/garage/edit/$starshipId': {
+      id: '/garage/edit/$starshipId'
+      path: '/garage/edit/$starshipId'
+      fullPath: '/garage/edit/$starshipId'
+      preLoaderRoute: typeof GarageEditStarshipIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/starships/edit/$starshipId': {
       id: '/starships/edit/$starshipId'
       path: '/starships/edit/$starshipId'
@@ -140,6 +160,7 @@ const rootRouteChildren: RootRouteChildren = {
   StarshipsFilmIdRoute: StarshipsFilmIdRoute,
   FilmsIndexRoute: FilmsIndexRoute,
   GarageIndexRoute: GarageIndexRoute,
+  GarageEditStarshipIdRoute: GarageEditStarshipIdRoute,
   StarshipsEditStarshipIdRoute: StarshipsEditStarshipIdRoute,
 }
 export const routeTree = rootRouteImport

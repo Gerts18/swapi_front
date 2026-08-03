@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { Pencil, Trash2, Rocket } from "lucide-react";
 import type { GarageStarship } from "../types/garageTypes";
 import {
@@ -95,9 +96,12 @@ export const GarageTable = ({
                         size="sm"
                         variant="outline"
                         type="button"
-                        onClick={() => {
-                          // Editar por el momento no hace nada
-                        }}
+                        render={
+                          <Link
+                            to="/garage/edit/$starshipId"
+                            params={{ starshipId: starship.id.toString() }}
+                          />
+                        }
                       >
                         <Pencil className="size-3.5 mr-1" />
                         Editar
@@ -123,3 +127,4 @@ export const GarageTable = ({
     </div>
   );
 };
+
