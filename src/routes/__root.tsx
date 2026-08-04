@@ -84,7 +84,7 @@ const RootLayout = () => {
 
         <SidebarFooter className="border-t border-sidebar-border/50 p-4">
           <div className="text-xs text-muted-foreground text-center">
-            Desarrollado con SWAPI &amp; shadcn/ui
+            Gerts18
           </div>
         </SidebarFooter>
       </Sidebar>
