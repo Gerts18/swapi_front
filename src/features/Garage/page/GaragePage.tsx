@@ -2,7 +2,8 @@ import { useState } from "react";
 import { Warehouse } from "lucide-react";
 import { useGarageStarships, useDeleteGarageStarship } from "../hooks/garageHooks";
 import { GarageTable } from "../components/GarageTable";
-import { Skeleton } from "src/components/ui/skeleton";
+import { Loader } from "src/components/Loader";
+import { ErrorAlert } from "src/components/ErrorAlert";
 
 const GaragePage = () => {
   const { data: starships = [], isLoading, isError } = useGarageStarships();
@@ -19,33 +20,15 @@ const GaragePage = () => {
   };
 
   if (isLoading) {
-    return (
-      <div className="space-y-6">
-        <div className="flex flex-col gap-1">
-          <div className="flex items-center gap-2">
-            <Skeleton className="size-8 rounded-lg" />
-            <Skeleton className="h-8 w-48" />
-          </div>
-          <Skeleton className="h-4 w-96" />
-        </div>
-        <div className="rounded-xl border p-4 space-y-3">
-          <Skeleton className="h-10 w-full" />
-          <Skeleton className="h-12 w-full" />
-          <Skeleton className="h-12 w-full" />
-          <Skeleton className="h-12 w-full" />
-        </div>
-      </div>
-    );
+    return <Loader message="Cargando garaje..." />;
   }
 
   if (isError) {
     return (
-      <div className="p-6 rounded-xl border border-destructive/30 bg-destructive/10 text-destructive space-y-1">
-        <p className="font-semibold">Error al cargar las naves del garaje</p>
-        <p className="text-sm">
-          No se pudieron obtener las naves desde el servidor backend. Asegúrate de que el servidor backend esté en ejecución.
-        </p>
-      </div>
+      <ErrorAlert
+        title="Error al cargar las naves del garaje"
+        message="No se pudieron obtener las naves desde el servidor backend. Asegúrate de que el servidor backend esté en ejecución."
+      />
     );
   }
 

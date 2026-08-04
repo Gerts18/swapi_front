@@ -2,9 +2,10 @@ import { Link } from "@tanstack/react-router";
 import { useStarships } from "../hooks/starshipHooks";
 import { useFilmById } from "src/features/Films/hooks/filmHooks";
 import { StarshipsTable } from "../components/StarshipsTable";
-import { Skeleton } from "src/components/ui/skeleton";
 import { Button } from "src/components/ui/button";
 import { ArrowLeft, Rocket } from "lucide-react";
+import { Loader } from "src/components/Loader";
+import { ErrorAlert } from "src/components/ErrorAlert";
 
 interface StarshipPageProps {
   filmId: string;
@@ -15,21 +16,15 @@ const StarshipsPage = ({ filmId }: StarshipPageProps) => {
   const starships = useStarships(film?.starships ?? []);
 
   if (isFilmLoading) {
-    return (
-      <div className="space-y-4">
-        <Skeleton className="h-8 w-64" />
-        <Skeleton className="h-10 w-full" />
-        <Skeleton className="h-48 w-full" />
-      </div>
-    );
+    return <Loader message="Cargando película..." />;
   }
 
   if (!film) {
     return (
-      <div className="p-6 rounded-xl border border-destructive/30 bg-destructive/10 text-destructive">
-        <p className="font-semibold">Película no encontrada</p>
-        <p className="text-sm">No se pudieron encontrar los detalles del ID de película #{filmId}.</p>
-      </div>
+      <ErrorAlert
+        title="Película no encontrada"
+        message={`No se pudieron encontrar los detalles del ID de película #${filmId}.`}
+      />
     );
   }
 
